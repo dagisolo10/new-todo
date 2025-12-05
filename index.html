@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Todo App</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="app2.js" defer></script>
+    <link
+        href="https://fonts.googleapis.com/css?family=Poppins:100,100italic,200,200italic,300,300italic,regular,italic,500,500italic,600,600italic,700,700italic,800,800italic,900,900italic"
+        rel="stylesheet" />
+</head>
+
+<body>
+    <!-- <div class="container"> -->
+    <header>
+        <h2>My Tasks</h2>
+        <p id="dateDisplay"></p>
+    </header>
+    <form id="form">
+        <input type="text" autocomplete="off" id="taskInput" required placeholder="What do you need to do?">
+        <button class="btn" type="submit">Add</button>
+    </form>
+
+    <nav>
+        <div class="nav">
+            <input checked class="navigation" name="nav" type="radio" id="all">
+            <label class="all" for="all">All</label>
+        </div>
+        <div class="nav">
+            <input class="navigation" name="nav" type="radio" id="active">
+            <label class="active" for="active">Active</label>
+        </div>
+        <div class="nav">
+            <input class="navigation" name="nav" type="radio" id="completed">
+            <label class="complete" for="completed">Completed</label>
+        </div>
+    </nav>
+    <div id="taskContainer" class="task-container">
+
+
+
+
+    </div>
+    
+    <div class="info">
+        <p id="info"></p>
+        <button class="btn clear" onclick="clearCompleted()">Clear Completed</button>
+    </div>
+    <!-- </div> -->
+
+    <dialog id="dialog">
+        <div class="dialog-header">
+            <h2>Edit Task</h2>
+            <button class="close-dialog" onclick="closeDialog()">
+                <svg fill="#000" xmlns="http://www.w3.org/2000/svg" height="15px" viewBox="0 -960 960 960" width="15px">
+                    <path
+                        d="m256-200-56-56 224-224-224-224 56-56 224 224 224-224 56 56-224 224 224 224-56 56-224-224-224 224Z" />
+                </svg>
+            </button>
+        </div>
+        <form id="editForm">
+            <input type="text" id="editedTask" placeholder="Enter new task..." required autocomplete="off">
+            <button class="edit-task-btn" type="submit">Edit</button>
+        </form>
+    </dialog>
+
+</body>
+
+</html>

@@ -1,0 +1,323 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: system-ui;
+}
+
+input[type='checkbox'], input[type='radio'] {
+    display: none;
+}
+
+body {
+    --clear-btn-color: red;
+    --brand-color: #008cff;
+    --bg-color: rgb(1, 1, 20);
+    --container-color: hsl(from var(--bg-color) h s calc(l + 25));
+    --text-color: hsl(from var(--bg-color) h s calc(l + 80));
+    --faded-text-color: hsl(from var(--bg-color) h s calc(l + 50));
+    --checked-color: lime;
+
+    display: flex;
+    justify-content: center;
+    height: 100vh;
+    background-color: var(--bg-color);
+    color: var(--text-color);
+}
+
+.container {
+    width: 400px;
+    height: auto;
+    margin: 80px 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    border-radius: 10px 10px 0px 0px;
+    background-color: hsl(from var(--container-color) h s calc(l*0.5));
+}
+
+/* Dialog */
+
+dialog[open] {
+    width: max(300px, 30%);
+    margin: auto;
+    border: none;
+    padding: 1em;
+    display: flex;
+    flex-direction: column;
+    border-radius: 10px;
+    gap: 10px;
+}
+
+dialog::backdrop {
+    background-color: hsla(0, 0%, 0%, 0.5);
+}
+
+.dialog-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    /* background-color: red; */
+}
+
+dialog h2 {
+    display: flex;
+    justify-content: space-between;
+}
+
+.close-dialog {
+    background-color: transparent;
+    border: none;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.close-dialog svg {
+    transition: .3s;
+}
+.close-dialog svg:hover {
+    fill: gray;
+}
+
+dialog form {
+    width: 100%;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 1em;
+}
+
+dialog form input {
+    width: inherit;
+    border: 1.5px solid black;
+}
+
+.edit-task-btn {
+    padding: .3em 2em;
+    border-radius: 5px;
+    font-size: .9rem;
+    color: white;
+    background-color: var(--brand-color);
+    border: none;
+    transition: .3s;
+}
+
+/* Header */
+
+header {
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    border-radius: 10px 10px 0px 0px;
+    color: white;
+    background-color: var(--container-color);
+    padding: 5px 10px;
+    font-weight: 600;
+    margin-bottom: 10px;
+}
+
+header p {
+    font-size: .8rem;
+}
+
+/* Form */
+
+form {
+    display: grid;
+    width: 100%;
+    grid-template-columns: 1fr auto;
+    gap: 6px;
+    padding: .5em 1em;
+}
+
+form input {
+    border-radius: 5px;
+    border: none;
+    outline: none;
+    padding: 5px 8px;
+    font-size: .8rem;
+}
+
+form input::placeholder {
+    color: hsla(0, 0%, 0%, 0.5);
+}
+
+.btn {
+    border-radius: 5px;
+    font-size: .76rem;
+    padding: .5em;
+    color: white;
+    background-color: var(--brand-color);
+    border: none;
+    transition: .3s;
+}
+
+.btn:hover {
+    background-color: hsl(from var(--brand-color) h s calc(l - 15));
+}
+
+.btn:active {
+    background-color: hsl(from var(--brand-color) h s calc(l + 15));
+}
+
+/* Navigation */
+
+nav {
+    width: 100%;
+    display: flex;
+    padding: .5em 1em;
+    gap: 1em;
+    align-items: center;
+    border-bottom: 2px solid var(--container-color);
+}
+
+.nav label {
+    cursor: pointer;
+    transition: all .4s;
+}
+
+input[type="radio"]:checked ~ label {
+    color: var(--brand-color);
+    text-decoration: underline;
+}
+
+.nav:hover {
+    color: var(--brand-color);
+    text-decoration: underline;
+}
+
+/* Task */
+
+.task-container {
+    width: 100%;
+    height: 200px;
+    overflow: auto;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    padding: .5em 1em;
+}
+
+.task {
+    width: 100%;
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    padding: 5px 0em;
+    color: white;
+}
+
+.task:hover .task-text {
+    color: hsla(0, 0%, 100%, .8);
+}
+
+.task:hover .custom-checkbox {
+    rotate: 0deg;
+    opacity: 1;
+    border-color: hsla(0, 0%, 100%, .5);
+}
+
+.custom-checkbox {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    border: 1.5px solid var(--container-color);
+    border-radius: 10px;
+    transition: .3s;
+}
+
+.custom-checkbox svg {
+    rotate: -360deg;
+    transition: .3s;
+}
+
+input[type="checkbox"]:checked~.custom-checkbox {
+    background-color: var(--brand-color);
+    border: none;
+}
+
+input[type="checkbox"]:checked~.custom-checkbox svg {
+    rotate: 0deg;
+    fill: #0C1021;
+}
+
+input[type="checkbox"]:checked~.task-text {
+    color: var(--faded-text-color);
+    font-size: .85rem;
+    text-decoration: line-through;
+}
+
+.task-text {
+    color: var(--text-color);
+    transition: .3s;
+    font-size: .9rem;
+}
+
+.task button {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    border: none;
+    background-color: transparent;
+    transition: .3s;
+}
+
+.buttons {
+    display: flex;
+    margin-left: auto;
+    gap: 1em;
+}
+
+.delete-btn, .edit-btn {
+    opacity: 0;
+    transition: .3s;
+    border-radius: 3px;
+    rotate: -360deg;
+}
+
+.task:hover .delete-btn, .task:hover .edit-btn{
+    rotate: 0deg;
+    opacity: 1;
+}
+
+.delete-btn:hover {
+    background-color: red;
+}
+
+/* Info */
+
+.info {
+    width: 100%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: .5em 1em;
+    border-top: 2px solid var(--container-color);
+}
+
+.info p {
+    font-size: .7rem;
+}
+
+.clear {
+    background-color: var(--clear-btn-color);
+}
+
+.clear:hover {
+    background-color: hsl(from var(--clear-btn-color) h s calc(l - 20));
+}
+
+.clear:active {
+    background-color: var(--clear-btn-color);
+}
+
+/* Completed */
+
+.completed {
+    color: gray;
+    text-decoration: line-through;
+}

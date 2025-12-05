@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Todo App</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="app.js" defer></script>
+    <link
+        href="https://fonts.googleapis.com/css?family=Poppins:100,100italic,200,200italic,300,300italic,regular,italic,500,500italic,600,600italic,700,700italic,800,800italic,900,900italic"
+        rel="stylesheet" />
+</head>
+
+<body>
+    <div class="container">
+        <header>
+            <h2>My Tasks</h2>
+            <p id="dateDisplay"></p>
+        </header>
+        <form id="form">
+            <input type="text" autocomplete="off" id="taskInput" required placeholder="What do you need to do?">
+            <button class="btn" type="submit">Add</button>
+        </form>
+
+        <nav>
+            <div class="nav">
+                <input checked class="navigation" name="nav" type="radio" id="all">
+                <label class="all" for="all">All</label>
+            </div>
+            <div class="nav">
+                <input class="navigation"  name="nav" type="radio" id="active">
+                <label class="active" for="active">Active</label>
+            </div>
+            <div class="nav">
+                <input class="navigation"  name="nav" type="radio" id="completed">
+                <label class="complete" for="completed">Completed</label>
+            </div>
+        </nav>
+        <div id="taskContainer" class="task-container">
+            <!-- <div for="${task.id}" class="task">
+                <input type="checkbox" class="checkBoxInput" id="${task.id}">
+                <label class="custom-checkbox" for="${task.id}">
+                    <svg fill="transparent" xmlns="http://www.w3.org/2000/svg" height="16" viewBox="0 -960 960 960" width="16"><path d="M382-240 154-468l57-57 171 171 367-367 57 57-424 424Z"/></svg>
+                </label>
+                <label for="${task.id}" class="task-text">${task.task}</label>
+                <div class="buttons">
+                    <button onclick="openDialog('${task.id}')">
+                        <svg class="edit-btn" xmlns="http://www.w3.org/2000/svg" fill="var(--brand-color)" height="15px" viewBox="0 -960 960 960" width="15px"><path d="M216-216h51l375-375-51-51-375 375v51Zm-72 72v-153l498-498q11-11 23.84-16 12.83-5 27-5 14.16 0 27.16 5t24 16l51 51q11 11 16 24t5 26.54q0 14.45-5.02 27.54T795-642L297-144H144Zm600-549-51-51 51 51Zm-127.95 76.95L591-642l51 51-25.95-25.05Z"/></svg>
+                    </button>
+                    <button onclick="deleteTask('${task.id}')">
+                        <svg class="delete-btn" fill="var(--brand-color)" xmlns="http://www.w3.org/2000/svg" height="15px" viewBox="0 -960 960 960" width="15px"><path d="m256-200-56-56 224-224-224-224 56-56 224 224 224-224 56 56-224 224 224 224-56 56-224-224-224 224Z"/></svg>
+                    </button>
+                </div>
+            </div> -->
+        </div>
+        <div class="info">
+            <p id="info"></p>
+            <button class="btn clear" onclick="clearCompleted()">Clear Completed</button>
+        </div>
+    </div>
+
+    <dialog id="dialog">
+        <div class="dialog-header">
+            <h2>Edit Task</h2>
+            <button class="close-dialog" onclick="closeDialog()">
+                <svg fill="#000" xmlns="http://www.w3.org/2000/svg" height="15px" viewBox="0 -960 960 960" width="15px"><path d="m256-200-56-56 224-224-224-224 56-56 224 224 224-224 56 56-224 224 224 224-56 56-224-224-224 224Z" /></svg>
+            </button>
+        </div>
+        <form id="editForm">
+            <input type="text" id="editedTask" placeholder="Enter new task..." required autocomplete="off">
+            <button class="edit-task-btn" type="submit">Edit</button>
+        </form>
+    </dialog>
+
+</body>
+
+</html>
